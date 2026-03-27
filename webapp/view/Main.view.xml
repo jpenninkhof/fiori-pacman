@@ -1,0 +1,37 @@
+<mvc:View controllerName="com.sap.pacman.Pacman.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:game="com.sap.pacman.Pacman.control">
+
+    <Page id="page" title="Pacman" showHeader="true" backgroundDesign="Standard">
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Title text="PACMAN" level="H4" />
+                </contentLeft>
+                <contentMiddle>
+                    <Text id="scoreText" text="Score: 0"  class="pacmanHudText" />
+                    <Text text=" | "                       class="pacmanHudText" />
+                    <Text id="livesText" text="Lives: 3"  class="pacmanHudText" />
+                    <Text text=" | "                       class="pacmanHudText" />
+                    <Text id="levelText" text="Level: 1"  class="pacmanHudText" />
+                </contentMiddle>
+                <contentRight>
+                    <Text text="Arrow keys / WASD · Space to pause" class="pacmanHintText" />
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <content>
+            <ScrollContainer height="100%" vertical="true" horizontal="true">
+                <VBox alignItems="Center" justifyContent="Center" class="pacmanWrapper">
+                    <game:PacmanBoard id="pacmanBoard"
+                        scoreChange=".onScoreChange"
+                        livesChange=".onLivesChange"
+                        gameOver=".onGameOver"
+                        levelComplete=".onLevelComplete" />
+                </VBox>
+            </ScrollContainer>
+        </content>
+    </Page>
+</mvc:View>

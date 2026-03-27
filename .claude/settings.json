@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(claude mcp add --transport stdio --scope user ui5-mcp-server -- npx -y @ui5/mcp-server)",
+      "Read(//home/user/.claude/**)",
+      "Bash(npm start:*)",
+      "WebFetch(domain:www.sap.com)",
+      "WebFetch(domain:experience.sap.com)",
+      "Bash(npm run:*)",
+      "Bash(gh auth:*)",
+      "Bash(git --version)",
+      "Bash(curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg)",
+      "Bash(sudo tee:*)",
+      "Bash(sudo apt:*)",
+      "Bash(apt-get install:*)",
+      "Bash(export PATH=\"/home/user/bin:$PATH\")",
+      "Bash(gh repo:*)",
+      "Bash(git init:*)",
+      "Bash(git remote:*)",
+      "Bash(git add:*)"
+    ],
+    "additionalDirectories": [
+      "/home/user/.claude",
+      "/home/user"
+    ]
+  }
+}

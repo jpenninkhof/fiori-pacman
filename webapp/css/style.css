@@ -1,0 +1,165 @@
+/* ══════════════════════════════════════════════════════════════════
+   Pacman — SAP Fiori Horizon color tokens used throughout:
+     --sapBrandColor / --sapHighlightColor : #0070f2
+     --sapBackgroundColor                  : #f2f2f2
+     --sapBaseColor                        : #ffffff
+     --sapTextColor                        : #1d2d3e
+     --sapContent_LabelColor               : #556b82
+     --sapContent_ForegroundBorderColor    : #d9d9d9
+     --sapNegativeColor                    : #aa0808
+     --sapCriticalColor                    : #df6e0c
+     --sapPositiveColor                    : #107e3e
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── Page shell ─────────────────────────────────────────────────── */
+
+.pacmanWrapper {
+    padding: 24px;
+    background-color: #f2f2f2;
+    min-height: 100%;
+    box-sizing: border-box;
+}
+
+.sapMPage > .sapMPageBg {
+    background-color: #f2f2f2 !important;
+}
+
+/* ── Header bar ─────────────────────────────────────────────────── */
+
+.sapMPageHeader,
+.sapMBar {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e5e5e5 !important;
+    box-shadow: none !important;
+}
+
+.pacmanHudText {
+    font-family: "72", "72full", Arial, Helvetica, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: bold !important;
+    color: #0070f2 !important;
+}
+
+.pacmanHintText {
+    font-family: "72", "72full", Arial, Helvetica, sans-serif !important;
+    font-size: 11px !important;
+    color: #556b82 !important;
+}
+
+/* ── Board container (card style) ───────────────────────────────── */
+
+.pacmanBoard {
+    position: relative;
+    display: block;
+    background-color: #ffffff;
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12), 0 0 1px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    outline: none;
+    cursor: default;
+}
+
+/* ── Maze SVG (static layer, pointer-events off) ────────────────── */
+
+.pacmanMazeSvg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    display: block;
+}
+
+/* ── Dots ───────────────────────────────────────────────────────── */
+
+.pacmanDot {
+    position: absolute;
+    width:  5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: #1d2d3e;   /* --sapTextColor */
+    pointer-events: none;
+}
+
+.pacmanDot--eaten {
+    display: none;
+}
+
+/* ── Power pellets ──────────────────────────────────────────────── */
+
+@keyframes pacmanPelletPulse {
+    0%, 100% { transform: scale(1);   opacity: 1;   }
+    50%       { transform: scale(1.4); opacity: 0.75; }
+}
+
+.pacmanPowerPellet {
+    position: absolute;
+    width:  12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #df6e0c;   /* --sapCriticalColor */
+    animation: pacmanPelletPulse 0.7s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.pacmanPowerPellet--eaten {
+    display: none;
+}
+
+/* ── Player ─────────────────────────────────────────────────────── */
+
+.pacmanPlayerControl {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width:  24px;
+    height: 24px;
+    pointer-events: none;
+}
+
+/* ── Ghost ──────────────────────────────────────────────────────── */
+
+.pacmanGhostControl {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width:  24px;
+    height: 24px;
+    pointer-events: none;
+}
+
+/* ── Game-state overlay (READY / PAUSED / GAME OVER / etc.) ─────── */
+
+.pacmanOverlay {
+    position: absolute;
+    top:  50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 220px;
+    padding: 14px 24px;
+    background-color: rgba(255, 255, 255, 0.94);
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+    text-align: center;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.pacmanOverlay--hidden {
+    display: none;
+}
+
+.pacmanOverlay__title {
+    font-family: "72", "72full", Arial, Helvetica, sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    color: #0070f2;
+}
+
+.pacmanOverlay__hint {
+    margin-top: 6px;
+    font-family: "72", "72full", Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    color: #556b82;
+}
